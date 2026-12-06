@@ -32,9 +32,36 @@ jobs:
           php-version: "8.3"
           coverage: none
 
+      - name: Restore build dependencies
+        shell: pwsh
+        run: |
+          $maximumAttempts = 3
+          $requiredModulesPath = Join-Path -Path $PWD -ChildPath 'output\RequiredModules'
+
+          for ($attempt = 1; $attempt -le $maximumAttempts; $attempt++)
+          {
+              Remove-Item -Path $requiredModulesPath -Recurse -Force -ErrorAction SilentlyContinue
+              $null = New-Item -Path $requiredModulesPath -ItemType Directory -Force
+
+              & pwsh -NoLogo -NoProfile -Command "& '.\Resolve-Dependency.ps1' -ErrorAction Stop"
+
+              if ($LASTEXITCODE -eq 0)
+              {
+                  break
+              }
+
+              if ($attempt -eq $maximumAttempts)
+              {
+                  exit $LASTEXITCODE
+              }
+
+              Write-Warning "Dependency restoration attempt $attempt failed. Retrying in 15 seconds."
+              Start-Sleep -Seconds 15
+          }
+
       - name: Run complete test workflow
         shell: pwsh
-        run: .\build.ps1 -ResolveDependency -Tasks test
+        run: .\build.ps1 -Tasks test
 
       - name: Upload installable theme package
         if: success()

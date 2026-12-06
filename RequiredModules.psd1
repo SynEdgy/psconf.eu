@@ -10,5 +10,4 @@
             AllowPrerelease = $true
         }
     }
-    'powershell-yaml'   = 'latest'
 }
