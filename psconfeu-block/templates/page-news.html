@@ -1,0 +1,67 @@
+<!-- wp:template-part {"slug":"header","theme":"psconfeu-block","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"psconf-news-page","layout":{"type":"default"}} -->
+<main class="wp-block-group psconf-news-page"><!-- wp:html -->
+	<section class="psconf-news-page-hero">
+		<div class="psconf-news-page-hero-copy">
+			<p>NEWS &amp; STORIES</p>
+			<h1>All the news from the PSConfEU team.</h1>
+			<p>Catch the latest conference announcements, community stories, interviews and practical information from the team.</p>
+			<a class="psconf-news-rss" href="/feed/" target="_blank" rel="noopener">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<circle cx="5" cy="19" r="2"></circle>
+					<path d="M3 11a10 10 0 0 1 10 10"></path>
+					<path d="M3 4a17 17 0 0 1 17 17"></path>
+				</svg>
+				<span><strong>Follow via RSS</strong><small>Subscribe to every new article</small></span>
+			</a>
+		</div>
+		<figure>
+			<img src="/wp-content/themes/psconfeu-block/assets/conference/overview-community.webp" alt="PSConfEU attendees applauding during a conference session" width="1000" height="667" fetchpriority="high" decoding="async">
+		</figure>
+	</section>
+<!-- /wp:html -->
+
+<!-- wp:query {"queryId":6,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"psconf-news-archive"} -->
+<div class="wp-block-query psconf-news-archive"><!-- wp:post-template {"className":"psconf-news-archive-list"} -->
+<!-- wp:group {"className":"psconf-news-archive-card","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group psconf-news-archive-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9"} /-->
+
+<!-- wp:group {"className":"psconf-news-archive-copy","layout":{"type":"constrained"}} -->
+<div class="wp-block-group psconf-news-archive-copy"><!-- wp:post-date {"fontSize":"small"} /-->
+
+<!-- wp:post-title {"isLink":true,"fontSize":"x-large"} /-->
+
+<!-- wp:post-excerpt {"moreText":"Read article →","excerptLength":32} /--></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"className":"psconf-news-pagination","layout":{"type":"flex","justifyContent":"space-between"}} -->
+<!-- wp:query-pagination-previous {"label":"← Newer articles"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"Older articles →"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>No news articles were found.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query -->
+
+<!-- wp:html -->
+	<section class="psconf-news-page-footer">
+		<div>
+			<p>PSCONFEU 2027</p>
+			<h2>Ready to be part of the next chapter?</h2>
+		</div>
+		<a href="/#tickets">Choose your ticket <span aria-hidden="true">→</span></a>
+	</section>
+<!-- /wp:html -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"psconfeu-block","tagName":"footer"} /-->
