@@ -451,9 +451,10 @@ begin
 
         $powerShellYamlModule = Get-Module -Name 'powershell-yaml' -ListAvailable
         $invokeBuildModule = Get-Module -Name 'InvokeBuild' -ListAvailable
+        $psDependModule = Get-Module -Name 'PSDepend' -ListAvailable
 
         # Checking if the user should -ResolveDependency.
-        if (-not ($powerShellYamlModule -and $invokeBuildModule) -and -not $ResolveDependency)
+        if (-not ($powerShellYamlModule -and $invokeBuildModule -and $psDependModule) -and -not $ResolveDependency)
         {
             if ($AutoRestore -or -not $PSBoundParameters.ContainsKey('Tasks') -or $Tasks -contains 'build')
             {
