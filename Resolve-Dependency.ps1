@@ -897,11 +897,7 @@ try
             {
                 Write-Progress -Activity 'Bootstrap:' -PercentComplete 90 -CurrentOperation 'Invoking PSResourceGet'
 
-                $modulesToSave = @(
-                    @{
-                        Name = 'PSDepend'  # Always include PSDepend for backward compatibility.
-                    }
-                )
+                $modulesToSave = @()
 
                 if ($WithYAML)
                 {
