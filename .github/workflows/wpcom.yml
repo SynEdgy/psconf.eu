@@ -37,27 +37,26 @@ jobs:
         run: |
           $maximumAttempts = 3
           $requiredModulesPath = Join-Path -Path $PWD -ChildPath 'output\RequiredModules'
-          $null = New-Item -Path $requiredModulesPath -ItemType Directory -Force
 
           for ($attempt = 1; $attempt -le $maximumAttempts; $attempt++)
           {
-              try
+              Remove-Item -Path $requiredModulesPath -Recurse -Force -ErrorAction SilentlyContinue
+              $null = New-Item -Path $requiredModulesPath -ItemType Directory -Force
+
+              & pwsh -NoLogo -NoProfile -Command "& '.\Resolve-Dependency.ps1' -ErrorAction Stop"
+
+              if ($LASTEXITCODE -eq 0)
               {
-                  & .\Resolve-Dependency.ps1 -ErrorAction Stop
                   break
               }
-              catch
-              {
-                  if ($attempt -eq $maximumAttempts)
-                  {
-                      throw
-                  }
 
-                  Write-Warning "Dependency restoration attempt $attempt failed. Retrying in 15 seconds."
-                  Remove-Item -Path $requiredModulesPath -Recurse -Force -ErrorAction SilentlyContinue
-                  $null = New-Item -Path $requiredModulesPath -ItemType Directory -Force
-                  Start-Sleep -Seconds 15
+              if ($attempt -eq $maximumAttempts)
+              {
+                  exit $LASTEXITCODE
               }
+
+              Write-Warning "Dependency restoration attempt $attempt failed. Retrying in 15 seconds."
+              Start-Sleep -Seconds 15
           }
 
       - name: Run complete test workflow

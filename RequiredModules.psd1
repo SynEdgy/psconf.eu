@@ -1,14 +1,13 @@
-@{
-    InvokeBuild         = 'latest'
-    PSScriptAnalyzer    = 'latest'
-    Pester              = 'latest'
-    ModuleBuilder       = 'latest'
-    ChangelogManagement = 'latest'
+[ordered]@{
     Sampler             = @{
         Version    = 'latest'
         Parameters = @{
             AllowPrerelease = $true
         }
     }
-    'powershell-yaml'   = 'latest'
+    InvokeBuild         = 'latest'
+    PSScriptAnalyzer    = 'latest'
+    Pester              = 'latest'
+    ModuleBuilder       = 'latest'
+    ChangelogManagement = 'latest'
 }

@@ -899,13 +899,6 @@ try
 
                 $modulesToSave = @()
 
-                if ($WithYAML)
-                {
-                    $modulesToSave += @{
-                        Name = 'PowerShell-Yaml'
-                    }
-                }
-
                 # Prepare hashtable that can be concatenated to the Save-PSResource parameters.
                 foreach ($requiredModule in $requiredModules)
                 {
@@ -946,6 +939,13 @@ try
                     }
                 }
 
+                if ($WithYAML)
+                {
+                    $modulesToSave += @{
+                        Name = 'PowerShell-Yaml'
+                    }
+                }
+
                 $percentagePerModule = [System.Math]::Floor(100 / $modulesToSave.Length)
 
                 $progressPercentage = 0
@@ -968,7 +968,11 @@ try
                     # Modules that Sampler depend on that cannot be refreshed without a new session.
                     $skipModule = @('PowerShell-Yaml')
 
-                    if ($savePSResourceParameters.Name -in $skipModule -and (Get-Module -Name $savePSResourceParameters.Name))
+                    $modulePath = Join-Path -Path $PSDependTarget -ChildPath $savePSResourceParameters.Name
+
+                    if ($savePSResourceParameters.Name -in $skipModule -and
+                        ((Get-Module -Name $savePSResourceParameters.Name) -or
+                        (Test-Path -Path $modulePath -PathType Container)))
                     {
                         Write-Progress -Activity 'PSResourceGet:' -PercentComplete $progressPercentage -CurrentOperation 'Restoring Build Dependencies' -Status ('Skipping module {0}' -f $savePSResourceParameters.Name)
 
