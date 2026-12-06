@@ -958,16 +958,17 @@ try
 
                 foreach ($currentModule in $modulesToSave)
                 {
-                    Write-Progress -Activity 'PSResourceGet:' -PercentComplete $progressPercentage -CurrentOperation 'Restoring Build Dependencies' -Status ('Saving module {0}' -f $savePSResourceParameters.Name)
-
                     $savePSResourceParameters = @{
                         Path            = $PSDependTarget
+                        Repository      = $Gallery
                         TrustRepository = $true
                         Confirm         = $false
                     }
 
                     # Concatenate the module parameters to the Save-PSResource parameters.
                     $savePSResourceParameters += $currentModule
+
+                    Write-Progress -Activity 'PSResourceGet:' -PercentComplete $progressPercentage -CurrentOperation 'Restoring Build Dependencies' -Status ('Saving module {0}' -f $savePSResourceParameters.Name)
 
                     # Modules that Sampler depend on that cannot be refreshed without a new session.
                     $skipModule = @('PowerShell-Yaml')
