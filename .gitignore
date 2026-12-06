@@ -1,0 +1,15 @@
+output/
+
+*.bak
+*.local.*
+.kitchen/
+build-logs/
+
+*.nupkg
+*.suo
+*.user
+*.coverage
+.vs/
+*.db
+*.sqlite
+.playwright-mcp/

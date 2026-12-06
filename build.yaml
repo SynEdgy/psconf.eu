@@ -1,0 +1,63 @@
+---
+ProjectName: psconfeu-block
+SourcePath: source
+Encoding: UTF8
+
+WordPressTheme:
+  SourceDirectory: source
+  ReleaseDirectory: output/release
+  PackageDirectory: output/packages
+  ThemeDirectoryName: psconfeu-block
+  StagingUrl: https://staging-2bc7-psconfeu.wpcomstaging.com/
+  ProductionUrl: https://psconf.eu/
+
+BuildWorkflow:
+  '.':
+    - test
+
+  build:
+    - Clean
+    - Build_WordPress_Theme
+
+  package:
+    - build
+    - Package_WordPress_Theme
+
+  test:
+    - package
+    - Confirm_WordPress_Theme_Release
+    - Pester_Tests_Stop_On_Fail
+
+Pester:
+  OutputFormat: NUnitXML
+  ExcludeFromCodeCoverage:
+  CodeCoverageThreshold: 0
+  Configuration:
+    Run:
+      Path:
+        - tests/QA
+    Output:
+      Verbosity: Detailed
+      CIFormat: Auto
+    CodeCoverage:
+      CoveragePercentTarget: 0
+      OutputEncoding: UTF8
+      ExcludeTests: true
+    TestResult:
+      OutputFormat: NUnitXml
+      OutputEncoding: UTF8
+
+ModuleBuildTasks:
+  Sampler:
+    - '*.build.Sampler.ib.tasks'
+
+TaskHeader: |
+  param($Path)
+  ""
+  "=" * 79
+  Write-Build Cyan "`t`t`t$($Task.Name.replace("_"," ").ToUpper())"
+  Write-Build DarkGray "$(Get-BuildSynopsis $Task)"
+  "-" * 79
+  Write-Build DarkGray "  $Path"
+  Write-Build DarkGray "  $($Task.InvocationInfo.ScriptName):$($Task.InvocationInfo.ScriptLineNumber)"
+  ""
