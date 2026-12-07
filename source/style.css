@@ -2841,6 +2841,10 @@ main.wp-block-group {
 	background: linear-gradient(120deg, #321a3d 0%, #4d2458 100%);
 }
 
+.psconf-speaker-abstract-example .psconf-formats-kicker {
+	color: #ff8291;
+}
+
 .psconf-speaker-abstract-example ol {
 	display: grid;
 	gap: 0.9rem;
