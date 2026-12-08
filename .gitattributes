@@ -11,5 +11,6 @@
 *.xl* binary
 *.pfx binary
 *.png binary
+*.webp binary
 *.dll binary
 *.so  binary
