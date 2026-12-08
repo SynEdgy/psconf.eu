@@ -1927,16 +1927,20 @@ main.wp-block-group {
 }
 
 .psconf-sponsor-tiers {
-	display: grid;
-	grid-template-columns: 28% 28% 44%;
+	--psconf-sponsor-logo-unit: clamp(72px, 7vw, 100px);
+	display: flex;
+	overflow-x: auto;
 	margin-top: 0.9rem;
+	padding-bottom: 0.5rem;
 }
 
 .psconf-sponsor-tier {
 	display: block;
+	flex: 0 0 auto;
 	grid-template-columns: none;
 	min-width: 0;
-	padding: 0 2.2rem 0 1rem;
+	margin-top: 0;
+	padding: 0 clamp(1rem, 2vw, 2rem);
 	border-right: 1px solid rgba(14, 28, 54, 0.32);
 }
 
@@ -1961,32 +1965,33 @@ main.wp-block-group {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 100%;
-	height: 76px;
+	width: calc(var(--psconf-sponsor-logo-unit) * var(--psconf-sponsor-logo-scale, 1));
+	height: calc(var(--psconf-sponsor-logo-unit) * 1.2);
 }
 
 .psconf-sponsor-tier img {
 	display: block;
-	width: auto;
-	max-width: 92%;
-	max-height: 66px;
+	width: 100%;
+	height: auto;
+	max-width: none;
+	max-height: none;
 	object-fit: contain;
 }
 
-.psconf-sponsor-tier-partner img {
-	max-height: 76px;
+.psconf-sponsor-tier-partner {
+	--psconf-sponsor-logo-scale: 3;
 }
 
-.psconf-sponsor-tier-premium img {
-	max-width: 85%;
-	max-height: 56px;
+.psconf-sponsor-tier-premium {
+	--psconf-sponsor-logo-scale: 2;
 }
 
 .psconf-standard-sponsors {
 	display: grid;
-	grid-template-columns: 0.85fr 1.15fr 1.3fr;
+	grid-template-columns: repeat(3, var(--psconf-sponsor-logo-unit));
 	align-items: center;
-	height: 76px;
+	gap: 0.75rem;
+	height: calc(var(--psconf-sponsor-logo-unit) * 1.2);
 }
 
 .psconf-standard-sponsors > * {
@@ -1995,22 +2000,10 @@ main.wp-block-group {
 	justify-content: center;
 	box-sizing: border-box;
 	min-width: 0;
-	height: 68px;
-	padding: 0 1rem;
-	border-right: 1px solid rgba(14, 28, 54, 0.24);
-}
-
-.psconf-standard-sponsors > :last-child {
-	border-right: 0;
-}
-
-.psconf-standard-sponsors img {
-	max-width: 100%;
-	max-height: 46px;
+	height: 100%;
 }
 
 .psconf-sponsor-placeholder {
-	margin-left: 0.5rem;
 	padding-right: 0.5rem;
 	padding-left: 0.5rem;
 	border: 2px solid #321a3d !important;
@@ -2492,6 +2485,9 @@ main.wp-block-group {
 }
 
 .psconf-format-feature-image img {
+	position: absolute;
+	inset: 0;
+	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -2592,7 +2588,9 @@ main.wp-block-group {
 }
 
 .psconf-formats-community-grid img {
+	display: block;
 	width: 100%;
+	height: auto;
 	aspect-ratio: 16 / 10;
 	object-fit: cover;
 }
@@ -5162,20 +5160,6 @@ main.wp-block-group {
 		padding-left: 1.5rem;
 	}
 
-	.psconf-sponsor-tiers {
-		grid-template-columns: 26% 26% 48%;
-	}
-
-	.psconf-sponsor-tier {
-		padding-right: 1rem;
-		padding-left: 1rem;
-	}
-
-	.psconf-standard-sponsors > * {
-		padding-right: 0.6rem;
-		padding-left: 0.6rem;
-	}
-
 	.psconf-speaker-carousel {
 		grid-template-columns: minmax(220px, 0.6fr) minmax(0, 1.4fr);
 	}
@@ -5355,39 +5339,6 @@ main.wp-block-group {
 
 	.psconf-sponsor-heading h2 {
 		font-size: 1.8rem;
-	}
-
-	.psconf-sponsor-tiers {
-		grid-template-columns: 1fr;
-	}
-
-	.psconf-sponsor-tier,
-	.psconf-sponsor-tier:first-child,
-	.psconf-sponsor-tier:last-child {
-		padding: 0.9rem 0;
-		border-right: 0;
-		border-bottom: 1px solid rgba(14, 28, 54, 0.18);
-	}
-
-	.psconf-sponsor-tier:last-child {
-		border-bottom: 0;
-	}
-
-	.psconf-standard-sponsors {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		height: auto;
-	}
-
-	.psconf-standard-sponsors > * {
-		min-height: 72px;
-	}
-
-	.psconf-sponsor-placeholder {
-		grid-column: 1 / -1;
-		width: min(220px, 100%);
-		min-height: 54px;
-		margin: 0.75rem auto 0;
-		border-right: 2px solid #321a3d !important;
 	}
 
 	.psconf-sponsor-actions {
