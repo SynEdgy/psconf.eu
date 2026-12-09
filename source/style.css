@@ -2582,6 +2582,16 @@ main.wp-block-group {
 	gap: 1rem;
 }
 
+.psconf-formats-community > .psconf-format-note {
+	margin-bottom: 1.5rem;
+}
+
+.psconf-formats-community > .psconf-format-note a {
+	color: #9e1023;
+	font-weight: 800;
+	text-decoration-thickness: 2px;
+}
+
 .psconf-formats-community-grid article {
 	overflow: hidden;
 	border-radius: 8px;
@@ -2901,6 +2911,188 @@ main.wp-block-group {
 	color: rgba(14, 28, 54, 0.72);
 }
 
+.psconf-speaker-submission {
+	position: relative;
+}
+
+.psconf-speaker-submission::before {
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	right: calc(50% - 50vw);
+	bottom: 0;
+	left: calc(50% - 50vw);
+	content: "";
+	background: #f5f2f6;
+}
+
+.psconf-speaker-submission-intro {
+	display: grid;
+	grid-template-columns: minmax(200px, 0.35fr) minmax(0, 1fr);
+	gap: 1.5rem;
+	margin-bottom: 1rem;
+	padding: 1.25rem 1.5rem;
+	border-left: 5px solid #d60e28;
+	background: #ffffff;
+}
+
+.psconf-speaker-submission-intro strong {
+	color: #321a3d;
+	font-size: 1.1rem;
+}
+
+.psconf-speaker-submission-intro p {
+	margin: 0;
+}
+
+.psconf-speaker-submission-intro a {
+	color: #9e1023;
+	font-weight: 800;
+	text-decoration-thickness: 2px;
+}
+
+.psconf-speaker-form-guide {
+	display: grid;
+	gap: 1rem;
+}
+
+.psconf-speaker-form-screenshot {
+	overflow: hidden;
+	margin: 1rem 0 0;
+	border: 1px solid rgba(14, 28, 54, 0.12);
+	border-radius: 8px;
+	background: #ffffff;
+	box-shadow: 0 12px 30px rgba(14, 28, 54, 0.06);
+}
+
+.psconf-speaker-form-screenshot img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.psconf-speaker-form-screenshot figcaption {
+	padding: 0.85rem 1rem;
+	border-top: 1px solid rgba(14, 28, 54, 0.1);
+	color: rgba(14, 28, 54, 0.72);
+	font-size: 0.88rem;
+	line-height: 1.45;
+}
+
+.psconf-speaker-form-guide article {
+	display: grid;
+	grid-template-columns: minmax(190px, 0.3fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 3rem);
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+	border: 1px solid rgba(14, 28, 54, 0.12);
+	border-radius: 8px;
+	background: #ffffff;
+	box-shadow: 0 12px 30px rgba(14, 28, 54, 0.06);
+}
+
+.psconf-speaker-form-guide article > div:first-child {
+	border-right: 1px solid rgba(14, 28, 54, 0.12);
+}
+
+.psconf-speaker-form-guide article > div:first-child span {
+	color: #d60e28;
+	font-size: 0.72rem;
+	font-weight: 900;
+	letter-spacing: 0.1em;
+}
+
+.psconf-speaker-form-guide h3,
+.psconf-speaker-submission-cta h3 {
+	margin: 0.55rem 0 0;
+	color: #321a3d;
+	font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+	line-height: 1.05;
+}
+
+.psconf-speaker-form-guide p,
+.psconf-speaker-form-guide li,
+.psconf-speaker-submission-cta p {
+	color: rgba(14, 28, 54, 0.78);
+	line-height: 1.6;
+}
+
+.psconf-speaker-form-guide ul {
+	display: grid;
+	gap: 0.55rem;
+	margin: 1rem 0;
+	padding-left: 1.25rem;
+}
+
+.psconf-speaker-form-guide li::marker {
+	color: #d60e28;
+}
+
+.psconf-speaker-form-guide a {
+	color: #9e1023;
+	font-weight: 800;
+	text-decoration-thickness: 2px;
+}
+
+.psconf-speaker-field-summary {
+	margin-top: 0;
+	color: #321a3d !important;
+	font-size: 1.08rem;
+	font-weight: 850;
+}
+
+.psconf-speaker-field-warning {
+	margin: 1rem 0;
+	padding: 1rem 1.15rem;
+	border-left: 5px solid #d60e28;
+	background: #f5f2f6;
+}
+
+.psconf-speaker-field-warning strong {
+	color: #321a3d;
+}
+
+.psconf-speaker-field-warning p {
+	margin: 0.55rem 0 0;
+}
+
+.psconf-speaker-form-guide article > div:last-child > :last-child {
+	margin-bottom: 0;
+}
+
+.psconf-speaker-submission-cta {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 2rem;
+	margin-top: 1rem;
+	padding: clamp(1.5rem, 3vw, 2.5rem);
+	border-radius: 8px;
+	background: linear-gradient(120deg, #321a3d 0%, #4d2458 100%);
+}
+
+.psconf-speaker-submission-cta h3,
+.psconf-speaker-submission-cta p {
+	color: #ffffff;
+}
+
+.psconf-speaker-submission-cta p:last-child {
+	margin-bottom: 0;
+	color: rgba(255, 255, 255, 0.82);
+}
+
+.psconf-speaker-submission-cta > a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem 1.5rem;
+	border-radius: 6px;
+	color: #ffffff;
+	background: #d60e28;
+	font-weight: 850;
+	text-align: center;
+	text-decoration: none;
+}
+
 .psconf-speaker-survey-note {
 	display: grid;
 	grid-template-columns: minmax(180px, 0.35fr) minmax(0, 1fr);
@@ -3217,6 +3409,9 @@ main.wp-block-group {
 
 	.psconf-speaker-format-link,
 	.psconf-speaker-abstract,
+	.psconf-speaker-submission-intro,
+	.psconf-speaker-form-guide article,
+	.psconf-speaker-submission-cta,
 	.psconf-speaker-survey-note,
 	.psconf-speaker-survey-layout,
 	.psconf-speaker-selection,
@@ -3224,6 +3419,12 @@ main.wp-block-group {
 	.psconf-speaker-responsibilities,
 	.psconf-speaker-final-cta {
 		grid-template-columns: 1fr;
+	}
+
+	.psconf-speaker-form-guide article > div:first-child {
+		padding-bottom: 1rem;
+		border-right: 0;
+		border-bottom: 1px solid rgba(14, 28, 54, 0.12);
 	}
 
 	.psconf-speaker-requirements,
