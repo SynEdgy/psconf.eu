@@ -3,7 +3,7 @@ Theme Name: PSConfEU Block
 Theme URI: https://psconf.eu/
 Author: PSConfEU
 Description: Native block theme for PowerShell Conference Europe.
-Version: 0.6.74
+Version: 0.6.75
 Requires at least: 6.7
 Requires PHP: 8.1
 Text Domain: psconfeu-block
@@ -2818,31 +2818,42 @@ main.wp-block-group {
 	gap: 1rem;
 }
 
+.psconf-sponsorship-page {
+	--psconf-package-partner: #553d68;
+	--psconf-package-premium: #7ba826;
+	--psconf-package-standard: #f64c72;
+	--psconf-package-consultant: #983b33;
+}
+
+.psconf-package-partner {
+	--package-color: var(--psconf-package-partner);
+	--package-ink: #ffffff;
+}
+
+.psconf-package-premium {
+	--package-color: var(--psconf-package-premium);
+	--package-ink: #0e1c36;
+}
+
+.psconf-package-standard {
+	--package-color: var(--psconf-package-standard);
+	--package-ink: #0e1c36;
+}
+
+.psconf-package-consultant {
+	--package-color: var(--psconf-package-consultant);
+	--package-ink: #ffffff;
+}
+
 .psconf-sponsorship-package {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
 	padding: 1.35rem;
 	border: 1px solid rgba(14, 28, 54, 0.16);
-	border-top: 5px solid #321a3d;
+	border-top: 5px solid var(--package-color);
 	border-radius: 8px;
-	background: #ffffff;
-}
-
-.psconf-sponsorship-package-partner {
-	background: #f7f2f8;
-}
-
-.psconf-sponsorship-package-premium {
-	border-top-color: #d60e28;
-}
-
-.psconf-sponsorship-package-standard {
-	border-top-color: #0067d9;
-}
-
-.psconf-sponsorship-package-consultant {
-	border-top-color: #697384;
+	background: color-mix(in srgb, var(--package-color) 6%, white);
 }
 
 .psconf-sponsorship-status {
@@ -2857,8 +2868,12 @@ main.wp-block-group {
 }
 
 .psconf-sponsorship-package h3 {
+	align-self: flex-start;
 	margin: 0;
-	color: #321a3d;
+	padding: 0.35rem 0.55rem;
+	border-radius: 4px;
+	color: var(--package-ink);
+	background: var(--package-color);
 	font-size: clamp(1.6rem, 2.3vw, 2rem);
 	line-height: 1.1;
 }
@@ -2894,7 +2909,7 @@ main.wp-block-group {
 }
 
 .psconf-sponsorship-package li::marker {
-	color: #d60e28;
+	color: var(--package-color);
 }
 
 .psconf-sponsorship-package-note {
@@ -2960,6 +2975,11 @@ main.wp-block-group {
 	text-align: left;
 }
 
+.psconf-sponsorship-table thead th:not(:first-child) {
+	color: var(--package-ink);
+	background: var(--package-color);
+}
+
 .psconf-sponsorship-table th span {
 	display: block;
 	margin-top: 0.3rem;
@@ -2981,7 +3001,66 @@ main.wp-block-group {
 }
 
 .psconf-sponsorship-table td:nth-child(2) {
-	background: #faf6fb;
+	background: color-mix(in srgb, var(--psconf-package-partner) 8%, white);
+}
+
+.psconf-sponsorship-table td:nth-child(3) {
+	background: color-mix(in srgb, var(--psconf-package-premium) 8%, white);
+}
+
+.psconf-sponsorship-table td:nth-child(4) {
+	background: color-mix(in srgb, var(--psconf-package-standard) 8%, white);
+}
+
+.psconf-sponsorship-table td:nth-child(5) {
+	background: color-mix(in srgb, var(--psconf-package-consultant) 8%, white);
+}
+
+.psconf-benefit {
+	position: relative;
+	display: inline-block;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 50%;
+	vertical-align: middle;
+}
+
+.psconf-benefit-included {
+	background: #237b36;
+}
+
+.psconf-benefit-unavailable {
+	background: #bf1730;
+}
+
+.psconf-benefit::before,
+.psconf-benefit-unavailable::after {
+	position: absolute;
+	content: "";
+}
+
+.psconf-benefit-included::before {
+	top: 0.3rem;
+	left: 0.5rem;
+	width: 0.35rem;
+	height: 0.65rem;
+	border: solid #ffffff;
+	border-width: 0 0.15rem 0.15rem 0;
+	transform: rotate(45deg);
+}
+
+.psconf-benefit-unavailable::before,
+.psconf-benefit-unavailable::after {
+	top: 0.7rem;
+	left: 0.3rem;
+	width: 0.9rem;
+	height: 0.15rem;
+	background: #ffffff;
+	transform: rotate(45deg);
+}
+
+.psconf-benefit-unavailable::after {
+	transform: rotate(-45deg);
 }
 
 .psconf-sponsorship-table .psconf-sponsorship-table-group th {
