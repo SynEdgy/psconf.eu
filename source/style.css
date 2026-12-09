@@ -2959,9 +2959,10 @@ main.wp-block-group {
 
 .psconf-speaker-form-screenshot {
 	overflow: hidden;
-	margin: 1rem 0 0;
+	width: min(100%, 600px);
+	margin: 1rem auto 0;
 	border: 1px solid rgba(14, 28, 54, 0.12);
-	border-radius: 8px;
+	border-radius: 12px;
 	background: #ffffff;
 	box-shadow: 0 12px 30px rgba(14, 28, 54, 0.06);
 }
