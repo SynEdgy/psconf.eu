@@ -1697,11 +1697,11 @@ main.wp-block-group {
 }
 
 .psconf-speaker-slide img {
-	align-self: end;
+	align-self: center;
 	width: 100%;
 	max-height: 305px;
 	object-fit: contain;
-	object-position: center bottom;
+	object-position: center;
 }
 
 .psconf-speaker-slide > div {
@@ -1904,6 +1904,7 @@ main.wp-block-group {
 }
 
 .psconf-sponsor-layout {
+	container-type: inline-size;
 	margin: 0 auto;
 }
 
@@ -1927,7 +1928,8 @@ main.wp-block-group {
 }
 
 .psconf-sponsor-tiers {
-	--psconf-sponsor-logo-unit: clamp(72px, 7vw, 100px);
+	--psconf-sponsor-tier-padding: clamp(1rem, 2vw, 2rem);
+	--psconf-sponsor-logo-unit: max(72px, calc((100cqw - var(--psconf-sponsor-tier-padding) * 4 - 2.25rem - 2px) / 8));
 	display: flex;
 	overflow-x: auto;
 	margin-top: 0.9rem;
@@ -1940,7 +1942,7 @@ main.wp-block-group {
 	grid-template-columns: none;
 	min-width: 0;
 	margin-top: 0;
-	padding: 0 clamp(1rem, 2vw, 2rem);
+	padding: 0 var(--psconf-sponsor-tier-padding);
 	border-right: 1px solid rgba(14, 28, 54, 0.32);
 }
 
