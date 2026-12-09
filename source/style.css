@@ -3,7 +3,7 @@ Theme Name: PSConfEU Block
 Theme URI: https://psconf.eu/
 Author: PSConfEU
 Description: Native block theme for PowerShell Conference Europe.
-Version: 0.6.72
+Version: 0.6.73
 Requires at least: 6.7
 Requires PHP: 8.1
 Text Domain: psconfeu-block
@@ -2689,6 +2689,446 @@ main.wp-block-group {
 	font-weight: 850;
 	text-decoration-color: #ff8291;
 	text-decoration-thickness: 2px;
+}
+
+.psconf-sponsorship-page .psconf-formats-kicker {
+	color: #b10b23;
+}
+
+.psconf-sponsorship-hero {
+	min-height: min(620px, 78vh);
+}
+
+.psconf-sponsorship-hero > img {
+	object-position: center 45%;
+}
+
+.psconf-sponsorship-hero .psconf-formats-hero-copy {
+	min-width: 0;
+}
+
+.psconf-sponsorship-hero h1 {
+	max-width: 860px;
+	font-size: clamp(3rem, 6.5vw, 6rem);
+}
+
+.psconf-sponsorship-lead {
+	max-width: 660px;
+	margin: 0;
+	color: rgba(255, 255, 255, 0.9);
+	font-size: clamp(1.05rem, 2vw, 1.25rem);
+	line-height: 1.55;
+}
+
+.psconf-sponsorship-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.85rem;
+	margin-top: 1.5rem;
+}
+
+.psconf-sponsorship-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	gap: 0.65rem;
+	min-height: 48px;
+	padding: 0.7rem 1.15rem;
+	border: 2px solid #d60e28;
+	border-radius: 6px;
+	color: #ffffff;
+	background: #d60e28;
+	font-weight: 800;
+	text-align: center;
+	text-decoration: none;
+}
+
+.psconf-sponsorship-button-outline {
+	border-color: rgba(255, 255, 255, 0.75);
+	background: transparent;
+}
+
+.psconf-sponsorship-button:hover,
+.psconf-sponsorship-button:focus-visible {
+	border-color: #ffffff;
+	color: #321a3d;
+	background: #ffffff;
+}
+
+.psconf-sponsorship-page a:focus-visible,
+.psconf-sponsorship-page summary:focus-visible,
+.psconf-sponsorship-table-scroll:focus-visible {
+	outline: 3px solid #0067d9;
+	outline-offset: 4px;
+}
+
+.psconf-sponsorship-audience {
+	box-sizing: border-box;
+	width: min(calc(100% - 2rem), 1240px);
+	margin: 0 auto;
+	padding: 2rem 0 1.25rem;
+	border-bottom: 1px solid rgba(14, 28, 54, 0.16);
+}
+
+.psconf-sponsorship-audience dl {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.5rem;
+	margin: 0;
+}
+
+.psconf-sponsorship-audience dt {
+	color: #321a3d;
+	font-size: clamp(1.8rem, 3.5vw, 3rem);
+	font-weight: 850;
+	line-height: 1.1;
+}
+
+.psconf-sponsorship-audience dd {
+	margin: 0.35rem 0 0;
+	color: rgba(14, 28, 54, 0.76);
+}
+
+.psconf-sponsorship-audience > p,
+.psconf-sponsorship-smallprint,
+.psconf-sponsorship-table-help {
+	color: rgba(14, 28, 54, 0.76);
+	font-size: 0.9rem;
+	line-height: 1.6;
+}
+
+.psconf-sponsorship-audience > p {
+	margin: 1.25rem 0 0;
+}
+
+.psconf-sponsorship-notice {
+	margin: 0 0 1.5rem;
+	padding: 1rem 1.25rem;
+	border-left: 4px solid #d60e28;
+	border-radius: 0 6px 6px 0;
+	background: #fff3f5;
+	line-height: 1.6;
+}
+
+.psconf-sponsorship-packages {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.psconf-sponsorship-package {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 1.35rem;
+	border: 1px solid rgba(14, 28, 54, 0.16);
+	border-top: 5px solid #321a3d;
+	border-radius: 8px;
+	background: #ffffff;
+}
+
+.psconf-sponsorship-package-partner {
+	background: #f7f2f8;
+}
+
+.psconf-sponsorship-package-premium {
+	border-top-color: #d60e28;
+}
+
+.psconf-sponsorship-package-standard {
+	border-top-color: #0067d9;
+}
+
+.psconf-sponsorship-package-consultant {
+	border-top-color: #697384;
+}
+
+.psconf-sponsorship-status {
+	min-height: 2.8em;
+	margin: 0 0 0.85rem;
+	color: #9c0a20;
+	font-size: 0.72rem;
+	font-weight: 850;
+	letter-spacing: 0.06em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.psconf-sponsorship-package h3 {
+	margin: 0;
+	color: #321a3d;
+	font-size: clamp(1.6rem, 2.3vw, 2rem);
+	line-height: 1.1;
+}
+
+.psconf-sponsorship-price {
+	margin: 0.8rem 0;
+	color: #321a3d;
+	font-size: clamp(2rem, 3vw, 2.65rem);
+	font-weight: 850;
+	letter-spacing: -0.04em;
+	line-height: 1.1;
+}
+
+.psconf-sponsorship-summary {
+	min-height: 4.8em;
+	margin: 0;
+	color: rgba(14, 28, 54, 0.78);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.psconf-sponsorship-package ul {
+	flex: 1;
+	margin: 1.1rem 0;
+	padding-left: 1.1rem;
+	color: #0e1c36;
+	font-size: 0.92rem;
+	line-height: 1.6;
+}
+
+.psconf-sponsorship-package li + li {
+	margin-top: 0.65rem;
+}
+
+.psconf-sponsorship-package li::marker {
+	color: #d60e28;
+}
+
+.psconf-sponsorship-package-note {
+	margin: 0;
+	padding-top: 1rem;
+	border-top: 1px solid rgba(14, 28, 54, 0.16);
+	font-size: 0.88rem;
+	line-height: 1.6;
+}
+
+.psconf-sponsorship-package-note strong {
+	display: block;
+}
+
+.psconf-sponsorship-smallprint {
+	margin: 1.25rem 0 0;
+}
+
+.psconf-sponsorship-comparison {
+	border-top: 1px solid rgba(14, 28, 54, 0.16);
+	border-bottom: 1px solid rgba(14, 28, 54, 0.16);
+}
+
+.psconf-sponsorship-table-scroll {
+	overflow-x: auto;
+	border: 1px solid rgba(14, 28, 54, 0.2);
+	border-radius: 8px;
+}
+
+.psconf-sponsorship-table {
+	width: 100%;
+	min-width: 960px;
+	border-spacing: 0;
+	table-layout: fixed;
+	color: #0e1c36;
+	font-size: 0.92rem;
+	line-height: 1.5;
+}
+
+.psconf-sponsorship-table caption {
+	padding: 0.85rem 1rem;
+	background: #f7f2f8;
+	font-size: 0.85rem;
+	text-align: left;
+}
+
+.psconf-sponsorship-table th,
+.psconf-sponsorship-table td {
+	padding: 0.9rem 1rem;
+	border-bottom: 1px solid rgba(14, 28, 54, 0.12);
+	vertical-align: middle;
+	text-align: center;
+}
+
+.psconf-sponsorship-table thead th {
+	color: #ffffff;
+	background: #321a3d;
+	font-size: 1.05rem;
+}
+
+.psconf-sponsorship-table thead th:first-child {
+	width: 28%;
+	text-align: left;
+}
+
+.psconf-sponsorship-table th span {
+	display: block;
+	margin-top: 0.3rem;
+	font-size: 0.8rem;
+	font-weight: 500;
+}
+
+.psconf-sponsorship-table th[scope="row"] {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	background: #ffffff;
+	box-shadow: 1px 0 rgba(14, 28, 54, 0.12);
+	text-align: left;
+}
+
+.psconf-sponsorship-table td {
+	background: #ffffff;
+}
+
+.psconf-sponsorship-table td:nth-child(2) {
+	background: #faf6fb;
+}
+
+.psconf-sponsorship-table .psconf-sponsorship-table-group th {
+	color: #321a3d;
+	background: #ece5ef;
+	font-size: 0.8rem;
+	letter-spacing: 0.05em;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.psconf-sponsorship-experience {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25rem;
+}
+
+.psconf-sponsorship-experience article {
+	overflow: hidden;
+	border: 1px solid rgba(14, 28, 54, 0.14);
+	border-radius: 8px;
+}
+
+.psconf-sponsorship-experience img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.psconf-sponsorship-experience article > div {
+	padding: 1.35rem;
+}
+
+.psconf-sponsorship-experience h3 {
+	margin: 0 0 0.7rem;
+	font-size: 1.6rem;
+}
+
+.psconf-sponsorship-experience p {
+	margin: 0;
+	color: rgba(14, 28, 54, 0.78);
+	line-height: 1.65;
+}
+
+.psconf-sponsorship-practicalities {
+	padding-top: 0;
+}
+
+.psconf-sponsorship-faq details {
+	padding: 1.2rem 0;
+	border-top: 1px solid rgba(14, 28, 54, 0.16);
+}
+
+.psconf-sponsorship-faq summary {
+	color: #321a3d;
+	font-size: 1.1rem;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.psconf-sponsorship-faq p {
+	max-width: 900px;
+	margin: 1rem 0 0;
+	color: rgba(14, 28, 54, 0.78);
+	line-height: 1.7;
+}
+
+.psconf-sponsorship-contact {
+	width: 100%;
+	color: #ffffff;
+	background: linear-gradient(115deg, #321a3d, #4f2758);
+}
+
+.psconf-sponsorship-contact > div {
+	width: min(calc(100% - 2rem), 1240px);
+	margin: 0 auto;
+}
+
+.psconf-sponsorship-contact .psconf-formats-kicker {
+	color: #ff8291;
+}
+
+.psconf-sponsorship-contact h2 {
+	max-width: 800px;
+	margin: 0.75rem 0 1rem;
+	color: #ffffff;
+	font-size: clamp(2.2rem, 4vw, 4rem);
+	line-height: 1;
+}
+
+.psconf-sponsorship-contact p:not(.psconf-formats-kicker) {
+	max-width: 760px;
+	color: rgba(255, 255, 255, 0.88);
+	line-height: 1.65;
+}
+
+.psconf-sponsorship-contact-email a {
+	color: #ffffff;
+}
+
+@media (max-width: 1050px) {
+	.psconf-sponsorship-packages {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.psconf-sponsorship-summary {
+		min-height: 3.2em;
+	}
+}
+
+@media (max-width: 700px) {
+	.psconf-sponsorship-page .psconf-formats-jump {
+		flex-wrap: wrap;
+	}
+
+	.psconf-sponsorship-audience dl {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.psconf-sponsorship-experience {
+		grid-template-columns: 1fr;
+	}
+
+	.psconf-sponsorship-table thead th:first-child {
+		width: 21%;
+	}
+}
+
+@media (max-width: 520px) {
+	.psconf-sponsorship-hero h1 {
+		font-size: clamp(2.4rem, 10vw, 3rem);
+	}
+
+	.psconf-sponsorship-packages {
+		grid-template-columns: 1fr;
+	}
+
+	.psconf-sponsorship-summary,
+	.psconf-sponsorship-status {
+		min-height: 0;
+	}
+
+	.psconf-sponsorship-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
 }
 
 .psconf-speaker-guide-hero > img {

@@ -50,13 +50,14 @@ Describe 'PSConfEU WordPress theme' {
         @($releaseFiles | Sort-Object) | Should -Be @($sourceFiles | Sort-Object)
     }
 
-    It 'treats WebP images as binary in Git' -Tag 'WebP' {
-        $webpPaths = Get-ChildItem -LiteralPath $sourceTheme -Filter '*.webp' -File -Recurse |
+    It 'treats WebP images and PDF documents as binary in Git' -Tag @('WebP', 'PDF') {
+        $binaryPaths = Get-ChildItem -LiteralPath $sourceTheme -File -Recurse |
+            Where-Object { $_.Extension -in @('.webp', '.pdf') } |
             ForEach-Object { $_.FullName.Substring($projectRoot.Length + 1) }
-        $attributes = @(& git -C $projectRoot check-attr text -- $webpPaths)
+        $attributes = @(& git -C $projectRoot check-attr text -- $binaryPaths)
 
         $LASTEXITCODE | Should -Be 0
-        $attributes.Count | Should -Be $webpPaths.Count
+        $attributes.Count | Should -Be $binaryPaths.Count
 
         foreach ($attribute in $attributes) {
             $attribute | Should -Match ': text: unset$'

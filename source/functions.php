@@ -276,14 +276,13 @@ function psconfeu_block_redirect_legacy_sections() {
 		'home-2/psconfeu-2024-was-a-blast'  => '/recordings/videos-2024/',
 		'home-2/psconfeu-speakers'          => '/aspiring-speakers/',
 		'home-2/sessions-schedule'          => '/recordings/videos-2026/',
-		'home-2/sponsors'                   => '/#sponsors',
+		'home-2/sponsors'                   => '/sponsors/',
 		'home-2/tickets'                    => '/#tickets',
 		'my-account'                        => '/#tickets',
 		'organisers'                        => '/#organisers',
 		'refund_returns'                    => '/terms-and-conditions/',
 		'session-formats-for-psconfeu-2024' => '/session-formats/',
 		'shop'                              => '/#tickets',
-		'sponsors'                          => '/#sponsors',
 		'tickets'                           => '/#tickets',
 	);
 

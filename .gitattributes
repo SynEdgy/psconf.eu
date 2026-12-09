@@ -12,5 +12,6 @@
 *.pfx binary
 *.png binary
 *.webp binary
+*.pdf binary
 *.dll binary
 *.so  binary
