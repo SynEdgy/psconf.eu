@@ -3,7 +3,7 @@ Theme Name: PSConfEU Block
 Theme URI: https://psconf.eu/
 Author: PSConfEU
 Description: Native block theme for PowerShell Conference Europe.
-Version: 0.6.75
+Version: 0.6.77
 Requires at least: 6.7
 Requires PHP: 8.1
 Text Domain: psconfeu-block
@@ -1690,6 +1690,7 @@ main.wp-block-group {
 	grid-template-columns: minmax(180px, 0.8fr) minmax(240px, 1fr);
 	align-items: center;
 	min-height: 310px;
+	touch-action: pan-y pinch-zoom;
 	animation: psconf-speaker-fade 260ms ease;
 }
 
@@ -3170,6 +3171,22 @@ main.wp-block-group {
 
 	.psconf-sponsorship-summary {
 		min-height: 3.2em;
+	}
+
+	.psconf-sponsorship-table-scroll {
+		max-height: min(36rem, 70dvh);
+		overflow: auto;
+	}
+
+	.psconf-sponsorship-table thead th {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+	}
+
+	.psconf-sponsorship-table thead th:first-child {
+		left: 0;
+		z-index: 3;
 	}
 }
 

@@ -78,6 +78,7 @@ document.querySelectorAll( '[data-psconf-speakers]' ).forEach( ( carousel ) => {
 	const reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 	let current = 0;
 	let timer;
+	let swipe;
 
 	if ( slides.length < 2 || ! previous || ! next ) {
 		return;
@@ -104,7 +105,7 @@ document.querySelectorAll( '[data-psconf-speakers]' ).forEach( ( carousel ) => {
 	};
 
 	const start = () => {
-		if ( reduceMotion ) {
+		if ( reduceMotion || swipe ) {
 			return;
 		}
 
@@ -129,8 +130,48 @@ document.querySelectorAll( '[data-psconf-speakers]' ).forEach( ( carousel ) => {
 		} );
 	} );
 
-	carousel.addEventListener( 'pointerenter', stop );
-	carousel.addEventListener( 'pointerleave', start );
+	carousel.addEventListener( 'pointerdown', ( event ) => {
+		if ( event.pointerType !== 'touch' || ! event.isPrimary || ! event.target.closest( '[data-speaker-slide]' ) ) {
+			return;
+		}
+
+		swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+		stop();
+	} );
+
+	carousel.addEventListener( 'pointerup', ( event ) => {
+		if ( swipe?.id !== event.pointerId ) {
+			return;
+		}
+
+		const deltaX = event.clientX - swipe.x;
+		const deltaY = event.clientY - swipe.y;
+		swipe = undefined;
+
+		if ( Math.abs( deltaX ) >= 45 && Math.abs( deltaX ) > Math.abs( deltaY ) ) {
+			show( current + ( deltaX < 0 ? 1 : -1 ) );
+		}
+
+		start();
+	} );
+
+	carousel.addEventListener( 'pointercancel', ( event ) => {
+		if ( swipe?.id === event.pointerId ) {
+			swipe = undefined;
+			start();
+		}
+	} );
+
+	carousel.addEventListener( 'pointerenter', ( event ) => {
+		if ( event.pointerType !== 'touch' ) {
+			stop();
+		}
+	} );
+	carousel.addEventListener( 'pointerleave', ( event ) => {
+		if ( event.pointerType !== 'touch' ) {
+			start();
+		}
+	} );
 	carousel.addEventListener( 'focusin', stop );
 	carousel.addEventListener( 'focusout', ( event ) => {
 		if ( ! carousel.contains( event.relatedTarget ) ) {
