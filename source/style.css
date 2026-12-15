@@ -3,7 +3,7 @@ Theme Name: PSConfEU Block
 Theme URI: https://psconf.eu/
 Author: PSConfEU
 Description: Native block theme for PowerShell Conference Europe.
-Version: 0.6.77
+Version: 0.6.78
 Requires at least: 6.7
 Requires PHP: 8.1
 Text Domain: psconfeu-block
@@ -5119,6 +5119,86 @@ main.wp-block-group {
 	border-radius: 8px;
 }
 
+.psconf-krakow-carousel.is-ready .psconf-krakow-page-images {
+	grid-template-columns: none;
+	grid-auto-columns: 100%;
+	grid-auto-flow: column;
+	gap: 0;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	border-radius: 8px;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.psconf-krakow-carousel.is-ready figure {
+	aspect-ratio: 16 / 9;
+	max-height: 34rem;
+	scroll-snap-align: start;
+}
+
+.psconf-krakow-carousel figure figcaption {
+	right: auto;
+	max-width: calc(100% - 1.6rem);
+	box-sizing: border-box;
+	font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+}
+
+.psconf-krakow-carousel.is-ready .psconf-krakow-carousel-controls:not([hidden]),
+.psconf-krakow-carousel-controls > div {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.psconf-krakow-carousel-controls {
+	justify-content: space-between;
+	margin-top: 0.75rem;
+}
+
+.psconf-krakow-carousel-controls p {
+	margin: 0;
+	color: #321a3d;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.psconf-krakow-carousel-controls button {
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid #321a3d;
+	border-radius: 50%;
+	background: #321a3d;
+	color: #ffffff;
+	font-size: 1.25rem;
+	cursor: pointer;
+}
+
+.psconf-krakow-carousel-controls button:hover:not([aria-disabled="true"]) {
+	border-color: #d60e28;
+	background: #d60e28;
+}
+
+.psconf-krakow-carousel-controls button[aria-disabled="true"] {
+	background: #ffffff;
+	color: #321a3d;
+	cursor: default;
+}
+
+.psconf-krakow-page-images:focus-visible,
+.psconf-krakow-carousel-controls button:focus-visible {
+	outline: 2px solid #d60e28;
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.psconf-krakow-carousel.is-ready .psconf-krakow-page-images {
+		scroll-behavior: auto;
+	}
+}
+
 .psconf-krakow-page-guide {
 	margin-top: 1.5rem;
 	padding: clamp(1.25rem, 3vw, 2rem);
@@ -6314,6 +6394,10 @@ main.wp-block-group {
 	.psconf-venue-gallery,
 	.psconf-krakow-page-images {
 		grid-template-columns: 1fr;
+	}
+
+	.psconf-krakow-carousel.is-ready figure {
+		aspect-ratio: 4 / 3;
 	}
 
 	.psconf-venue-gallery {

@@ -56,6 +56,16 @@ function psconfeu_block_enqueue_styles() {
 		);
 	}
 
+	if ( is_page( 'our-venue' ) ) {
+		wp_enqueue_script(
+			'psconfeu-krakow-carousel',
+			get_theme_file_uri( 'assets/krakow-carousel.js' ),
+			array(),
+			wp_get_theme()->get( 'Version' ),
+			true
+		);
+	}
+
 	if ( is_page() ) {
 		$page = get_queried_object();
 
