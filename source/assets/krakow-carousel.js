@@ -3,46 +3,80 @@ document.querySelectorAll( '[data-psconf-krakow-carousel]' ).forEach( ( carousel
 	const controls = carousel.querySelector( '.psconf-krakow-carousel-controls' );
 	const [ previous, next ] = controls.querySelectorAll( 'button' );
 	const status = controls.querySelector( '[role="status"]' );
-	const last = track.children.length - 1;
+	const slides = [ ...track.children ];
+	const count = slides.length;
 	let requested;
 
-	if ( last < 1 ) {
+	if ( count < 2 ) {
 		return;
 	}
 
-	const current = () => Math.min( last, Math.max( 0, Math.round( track.scrollLeft / track.clientWidth ) ) );
+	const duplicate = ( slide ) => {
+		const copy = slide.cloneNode( true );
+		copy.setAttribute( 'aria-hidden', 'true' );
+		return copy;
+	};
+
+	// The duplicate slides let native scrolling cross each end before we jump to the original.
+	track.prepend( duplicate( slides[count - 1] ) );
+	track.append( duplicate( slides[0] ) );
+
+	const current = () => Math.min( count + 1, Math.max( 0, Math.round( track.scrollLeft / track.clientWidth ) ) );
+	const realSlide = ( index ) => index === 0 ? count : index === count + 1 ? 1 : index;
+	const scrollTo = ( index, behavior = 'auto' ) => {
+		track.scrollTo( { left: index * track.clientWidth, behavior } );
+	};
 
 	const update = () => {
 		const index = current();
-		const label = `Photo ${ index + 1 } of ${ last + 1 }`;
+		const real = realSlide( index );
+		requested = undefined;
 
-		if ( status.textContent !== label ) {
-			status.textContent = label;
+		if ( real !== index ) {
+			scrollTo( real, 'instant' );
 		}
 
-		previous.setAttribute( 'aria-disabled', String( index === 0 ) );
-		next.setAttribute( 'aria-disabled', String( index === last ) );
-
-		if ( Math.abs( track.scrollLeft - requested * track.clientWidth ) < 1 ) {
-			requested = undefined;
+		const caption = slides[real - 1].querySelector( 'figcaption' ).textContent;
+		if ( status.textContent !== caption ) {
+			status.textContent = caption;
 		}
 	};
 
 	const move = ( step ) => {
 		const index = requested ?? current();
-		const target = Math.min( last, Math.max( 0, index + step ) );
+		const real = realSlide( index );
 
-		if ( target !== index ) {
-			requested = target;
-			track.scrollTo( { left: target * track.clientWidth } );
+		if ( real !== index ) {
+			scrollTo( real, 'instant' );
 		}
+
+		requested = real + step;
+		scrollTo( requested );
 	};
+
+	carousel.classList.add( 'is-ready' );
+	track.tabIndex = 0;
+	scrollTo( 1, 'instant' );
+	update();
+	controls.hidden = false;
 
 	previous.addEventListener( 'click', () => move( -1 ) );
 	next.addEventListener( 'click', () => move( 1 ) );
-	track.addEventListener( 'scroll', update, { passive: true } );
+	if ( 'onscrollend' in track ) {
+		track.addEventListener( 'scrollend', update );
+	} else {
+		let timer;
+		track.addEventListener( 'scroll', () => {
+			window.clearTimeout( timer );
+			timer = window.setTimeout( update, 150 );
+		}, { passive: true } );
+	}
 	track.addEventListener( 'pointerdown', () => { requested = undefined; }, { passive: true } );
-	track.addEventListener( 'wheel', () => { requested = undefined; }, { passive: true } );
+	track.addEventListener( 'wheel', ( event ) => {
+		if ( event.deltaX || event.shiftKey ) {
+			requested = undefined;
+		}
+	}, { passive: true } );
 
 	carousel.addEventListener( 'keydown', ( event ) => {
 		if ( event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ) {
@@ -54,9 +88,4 @@ document.querySelectorAll( '[data-psconf-krakow-carousel]' ).forEach( ( carousel
 			move( event.key === 'ArrowLeft' ? -1 : 1 );
 		}
 	} );
-
-	carousel.classList.add( 'is-ready' );
-	track.tabIndex = 0;
-	update();
-	controls.hidden = false;
 } );

@@ -3,7 +3,7 @@ Theme Name: PSConfEU Block
 Theme URI: https://psconf.eu/
 Author: PSConfEU
 Description: Native block theme for PowerShell Conference Europe.
-Version: 0.6.78
+Version: 0.6.79
 Requires at least: 6.7
 Requires PHP: 8.1
 Text Domain: psconfeu-block
@@ -5119,6 +5119,11 @@ main.wp-block-group {
 	border-radius: 8px;
 }
 
+.psconf-krakow-carousel.is-ready {
+	max-width: 64rem;
+	margin-inline: auto;
+}
+
 .psconf-krakow-carousel.is-ready .psconf-krakow-page-images {
 	grid-template-columns: none;
 	grid-auto-columns: 100%;
@@ -5136,6 +5141,7 @@ main.wp-block-group {
 	aspect-ratio: 16 / 9;
 	max-height: 34rem;
 	scroll-snap-align: start;
+	scroll-snap-stop: always;
 }
 
 .psconf-krakow-carousel figure figcaption {
@@ -5145,23 +5151,11 @@ main.wp-block-group {
 	font-size: clamp(0.9rem, 1.8vw, 1.1rem);
 }
 
-.psconf-krakow-carousel.is-ready .psconf-krakow-carousel-controls:not([hidden]),
-.psconf-krakow-carousel-controls > div {
+.psconf-krakow-carousel.is-ready .psconf-krakow-carousel-controls:not([hidden]) {
 	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-}
-
-.psconf-krakow-carousel-controls {
-	justify-content: space-between;
+	justify-content: center;
+	gap: 0.75rem;
 	margin-top: 0.75rem;
-}
-
-.psconf-krakow-carousel-controls p {
-	margin: 0;
-	color: #321a3d;
-	font-weight: 700;
-	font-variant-numeric: tabular-nums;
 }
 
 .psconf-krakow-carousel-controls button {
@@ -5176,15 +5170,9 @@ main.wp-block-group {
 	cursor: pointer;
 }
 
-.psconf-krakow-carousel-controls button:hover:not([aria-disabled="true"]) {
+.psconf-krakow-carousel-controls button:hover {
 	border-color: #d60e28;
 	background: #d60e28;
-}
-
-.psconf-krakow-carousel-controls button[aria-disabled="true"] {
-	background: #ffffff;
-	color: #321a3d;
-	cursor: default;
 }
 
 .psconf-krakow-page-images:focus-visible,
